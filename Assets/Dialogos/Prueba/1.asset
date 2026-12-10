@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03c83f9d6044f354a9a25617bba81923, type: 3}
+  m_Name: 1
+  m_EditorClassIdentifier: 
+  lines:
+  - speakerName: "Gu\xEDa"
+    text: "\xBFCu\xE1nto sabes sobre la cultura sorda?"
+    portrait: {fileID: 0}
+    signClip: {fileID: 0}
+    signWord: 
+    choices: []
+    endsDialogue: 0
+    useJump: 0
+    jumpTo: 0
+  - speakerName: "Gu\xEDa"
+    text: "Pregunta 1. Todas las lenguas de se\xF1as del mundo son iguales."
+    portrait: {fileID: 0}
+    signClip: {fileID: 0}
+    signWord: 
+    choices:
+    - text: Verdadero
+      nextLine: 2
+      endsDialogue: 0
+      eventId: p1_incorrecta
+    - text: Falso
+      nextLine: 3
+      endsDialogue: 0
+      eventId: p1_correcta
+    endsDialogue: 0
+    useJump: 0
+    jumpTo: 0
+  - speakerName: "Gu\xEDa"
+    text: "Respuesta incorrecta. Las lenguas de se\xF1as no son universales. Existen
+      diferentes lenguas de se\xF1as, como la Lengua de Se\xF1as Colombiana (LSC)."
+    portrait: {fileID: 0}
+    signClip: {fileID: 0}
+    signWord: 
+    choices: []
+    endsDialogue: 1
+    useJump: 0
+    jumpTo: 0
+  - speakerName: "Gu\xEDa"
+    text: "\xA1Correcto! Las lenguas de se\xF1as no son universales. Existen diferentes
+      lenguas de se\xF1as, como la Lengua de Se\xF1as Colombiana (LSC)."
+    portrait: {fileID: 0}
+    signClip: {fileID: 0}
+    signWord: 
+    choices: []
+    endsDialogue: 1
+    useJump: 0
+    jumpTo: 0
