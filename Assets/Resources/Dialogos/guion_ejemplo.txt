@@ -1,0 +1,17 @@
+﻿id_escena;id_linea;personaje;expresion;texto;tipo;id_opcion;es_correcta;reaccion;retroalimentacion;siguiente_linea
+intro_guia;1;Guía;feliz;¡Hola! Bienvenido a la universidad.;linea;;;;;
+intro_guia;2;Tú;;¡Hola! Gracias.;linea;;;;;
+intro_guia;3;Guía;neutral;¿Qué sabes sobre la lengua de señas?;linea;;;;;
+intro_guia;5;Guía;neutral;¿Todas las lenguas de señas son iguales?;pregunta;;;;;
+intro_guia;6;;;Verdadero;opcion;A;no;triste;No. Las lenguas de señas son diferentes.;
+intro_guia;7;;;Falso;opcion;B;si;feliz;¡Correcto! En Colombia se utiliza la LSC.;
+intro_guia;8;Guía;neutral;¿Cómo llamarías la atención de una persona sorda?;pregunta;;;;;
+intro_guia;9;;;Le grito.;opcion;A;no;sorprendido;Mejor utiliza un gesto visible o un toque suave.;
+intro_guia;10;;;Le hago un gesto visible o le toco suavemente el hombro.;opcion;B;si;feliz;¡Correcto! Es una forma respetuosa.;
+intro_guia;11;;;Me voy sin decir nada.;opcion;C;no;triste;Intenta llamar su atención con un gesto visible.;
+intro_guia;12;Guía;feliz;¿Quieres practicar un saludo?;pregunta;;;;;
+intro_guia;13;;;Sí, enséñame;opcion;A;;feliz;;15
+intro_guia;14;;;Ahora no;opcion;B;;triste;;17
+intro_guia;15;Guía;feliz;¡Genial! Podemos empezar saludando con la mano.;linea;;;;;19
+intro_guia;17;Guía;triste;No hay problema. Podemos practicar después.;linea;;;;;19
+intro_guia;19;Guía;feliz;¡Hasta pronto!;linea;;;;;FIN

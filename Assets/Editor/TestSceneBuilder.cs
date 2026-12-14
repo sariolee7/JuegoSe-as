@@ -7,7 +7,8 @@ using UnityEngine;
 /// <summary>
 /// Poner en una carpeta llamada "Editor" (Assets/Editor).
 /// Menú: Juego Señas > Crear escenas de prueba
-/// Genera EscenaPruebaA (NPC con decisiones, cartel y puerta) y EscenaPruebaB, y las agrega a Build Settings.
+/// Genera EscenaPruebaA (NPC con diálogo CSV, cartel y puerta) y EscenaPruebaB, y las agrega a Build Settings.
+/// El NPC usa id_escena "intro_guia": copia guion_ejemplo.csv a Assets/Resources/Dialogos/.
 /// </summary>
 public static class TestSceneBuilder
 {
@@ -19,9 +20,8 @@ public static class TestSceneBuilder
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
 
         Directory.CreateDirectory(Folder);
-        var dialogue = CreateDialogue();
 
-        BuildScene("EscenaPruebaA", "Spawn_Inicio", dialogue, "EscenaPruebaB", "Spawn_Retorno", true);
+        BuildScene("EscenaPruebaA", "Spawn_Inicio", "intro_guia", "EscenaPruebaB", "Spawn_Retorno", true);
         BuildScene("EscenaPruebaB", "Spawn_Retorno", null, "EscenaPruebaA", "Spawn_Inicio", false);
 
         EditorBuildSettings.scenes = new[]
@@ -35,29 +35,7 @@ public static class TestSceneBuilder
         Debug.Log("Escenas de prueba listas. Abre EscenaPruebaA y pulsa Play.");
     }
 
-    static DialogueData CreateDialogue()
-    {
-        var d = ScriptableObject.CreateInstance<DialogueData>();
-        d.lines = new[]
-        {
-            new DialogueData.Line
-            {
-                speakerName = "Guía",
-                text = "¡Hola! ¿Quieres aprender tu primera seña?",
-                choices = new[]
-                {
-                    new DialogueData.Choice { text = "Sí, enséñame", nextLine = 1, eventId = "acepta" },
-                    new DialogueData.Choice { text = "Ahora no", nextLine = 2, eventId = "rechaza" },
-                }
-            },
-            new DialogueData.Line { speakerName = "Guía", text = "¡Genial! Empecemos con un saludo.", signWord = "Hola", endsDialogue = true },
-            new DialogueData.Line { speakerName = "Guía", text = "Sin problema, vuelve cuando quieras.", endsDialogue = true },
-        };
-        AssetDatabase.CreateAsset(d, Folder + "/DialogoGuia.asset");
-        return d;
-    }
-
-    static void BuildScene(string sceneName, string ownSpawn, DialogueData dialogue,
+    static void BuildScene(string sceneName, string ownSpawn, string npcSceneId,
                            string doorScene, string doorSpawn, bool full)
     {
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -94,6 +72,7 @@ public static class TestSceneBuilder
         player.AddComponent<CharacterController>();
         player.AddComponent<PlayerController>();
         player.AddComponent<PlayerInteractor>();
+        player.AddComponent<PlayerPusher>();
 
         // Cámara
         var cam = new GameObject("Main Camera");
@@ -107,15 +86,14 @@ public static class TestSceneBuilder
         var gm = new GameObject("GameManager");
         gm.AddComponent<GameStateManager>();
         gm.AddComponent<DialoguePanelUI>();
-        gm.AddComponent<InteractionPromptUI>();
 
         if (full)
         {
-            // 1) NPC con decisiones
+            // 1) NPC con diálogo del CSV
             var npcGO = Prim(PrimitiveType.Capsule, "NPC_Guia", new Vector3(-4f, 1f, 2f), Vector3.one);
             var npc = npcGO.AddComponent<NPCInteractable>();
             SetString(npc, "npcName", "Guía");
-            SetObject(npc, "dialogue", dialogue);
+            SetString(npc, "sceneId", npcSceneId);
 
             // 2) Cartel: solo escribe en consola (ejemplo de evento sencillo)
             var signGO = Prim(PrimitiveType.Cube, "Cartel", new Vector3(0f, 1f, 3f), new Vector3(1.2f, 2f, 0.2f));
@@ -149,13 +127,6 @@ public static class TestSceneBuilder
     {
         var so = new SerializedObject(o);
         so.FindProperty(field).stringValue = value;
-        so.ApplyModifiedPropertiesWithoutUndo();
-    }
-
-    static void SetObject(Object o, string field, Object value)
-    {
-        var so = new SerializedObject(o);
-        so.FindProperty(field).objectReferenceValue = value;
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 }
